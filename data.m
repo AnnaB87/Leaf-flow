@@ -1,7 +1,7 @@
 function [result] = data(im)
 
-    bim = rgb2gray(im);
-    bim = imbinarize(bim);
+    bim = ~imbinarize(double(im(2))/255);
+    bim = imclose(bim, ones(10));
 
     result = [AO5RBlairBliss(bim), AO5RCircularityL(bim), AO5RCircularityL(bim)...
         AO5RDanielsson(bim), AO5RFeret(bim), AO5RHaralick(bim), ...
