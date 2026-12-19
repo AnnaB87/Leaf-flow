@@ -1,7 +1,4 @@
-function [result] = data(im)
-
-    bim = ~imbinarize(double(im(2))/255);
-    bim = imclose(bim, ones(10));
+function [result] = data(bim)
 
     result = [AO5RBlairBliss(bim), AO5RCircularityL(bim), AO5RCircularityL(bim)...
         AO5RDanielsson(bim), AO5RFeret(bim), AO5RHaralick(bim), ...
