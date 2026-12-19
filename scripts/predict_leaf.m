@@ -6,8 +6,10 @@
 %   classNames - lista klas
 
 function [predLabel, probs, classNames] = predict_leaf(imgOrPath, modelPath)
+    projectRoot = add_project_paths();
+
     if nargin < 2 || isempty(modelPath)
-        modelPath = fullfile("models", "leaf_classifier.mat");
+        modelPath = fullfile(projectRoot, "models", "leaf_classifier.mat");
     end
 
     % wczytywanie wytrenowanej sieci

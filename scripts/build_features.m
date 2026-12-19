@@ -6,6 +6,8 @@
 %   skippedFiles - lista plików pominiętych
 
 function [X, Y, classNames, skippedFiles] = build_features(dataDir)
+    add_project_paths();
+    
     ims = imageDatastore(dataDir, "IncludeSubfolders", ...
         true, "LabelSource", "foldernames");
 

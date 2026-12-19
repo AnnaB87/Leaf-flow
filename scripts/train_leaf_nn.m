@@ -1,7 +1,10 @@
 rng(42);
 
-dataDir = fullfile("..", "data");
-modelPath = fullfile("..", "models", "leaf_classifier.mat");
+projectRoot = add_project_paths();
+dataDir = fullfile(projectRoot, "data");
+featuresDir = fullfile(projectRoot, "features");
+modelsDir = fullfile(projectRoot, "models");
+modelPath = fullfile(modelsDir, "leaf_classifier.mat");
 
 [X, Y, classNames, skippedFiles] = build_features(dataDir); 
 fprintf('Files skipped: %d\n', numel(skippedFiles));
