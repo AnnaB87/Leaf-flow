@@ -1,6 +1,6 @@
-function Rs = AO5RShape(im)
+function Rm = Malinowska(im)
 L = sum(sum(bwmorph(im,'remove')));
 S = sum(sum(im));
-Rs = L^2 / (4*pi*S);
+Rm = L / sqrt(4*pi*S)-1;
 end
 
