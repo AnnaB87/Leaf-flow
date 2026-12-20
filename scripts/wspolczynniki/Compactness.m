@@ -1,5 +1,5 @@
 function c = Compactness(bim)
-    L = sum(sum(bwmorph(im,'remove')));
-    S = sum(sum(im));
+    L = sum(sum(bwmorph(bim,'remove')));
+    S = sum(sum(bim));
     c = L^2/S;
 end
