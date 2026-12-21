@@ -1,5 +1,10 @@
 function bim = segment(im)
 
+    if isempty(im)
+        bim = false(0, 0);
+        return;
+    end
+
     im = im2double(im);
 
     R = im(:,:,1);

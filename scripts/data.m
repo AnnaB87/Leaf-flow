@@ -1,6 +1,16 @@
 function [result] = data(bim)
+    if isempty(bim) || ~any(bim(:))
+        result = [];
+        return;
+    end
+
     stats = regionprops(bim, 'Area', 'Perimeter', 'MajorAxisLength', ...
     'MinorAxisLength', 'Solidity', 'Eccentricity', 'Circularity', 'BoundingBox');
+
+    if isempty(stats)
+        result = [];
+        return;
+    end
 
     A = stats.Area;                 % Pole powierzchni
     P = stats.Perimeter;            % Obwód
